@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_success">新apk已合成成功：</string>
+    <string name="update_fail_sing">新apk已合成失败，签名不一致</string>
+    <string name="update_fail_patch_error">新apk合成失败，patch过程出错</string>
+    <string name="update_fail_get_source">新apk合成失败，无法获取已安装的老apk文件</string>
+    <string name="update_fail_new_apk_path">新apk合成失败，新apk目标目录不存在(创建失败)</string>
+    <string name="update_fail_patch_path">新apk合成失败，patch文件不存在</string>
+    <string name="check_fail_not_installed">Path更新检查失败，本机上未安装老版本</string>
+    <string name="check_fail_patch_not_exists">Path更新检查失败，patch文件不存在</string>
+    <string name="install_fail_apk_patch_error">安装失败，apkPath为空</string>
+</resources>

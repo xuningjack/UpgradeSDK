@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_upgrade_text">#666666</color>
+    <color name="color_upgrade_accent">#f03c50</color>
+    <color name="color_upgrade_back">#e1e1e1</color>
+</resources>

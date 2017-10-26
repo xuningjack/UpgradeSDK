@@ -1,0 +1,113 @@
+package com.upgrade.utils;
+
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import com.tools.utils.LogUtils;
+import com.upgrade.Constants;
+
+import java.io.InputStream;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+
+/**
+ * apk 签名信息获取工具类
+ */
+public class SignUtils {
+
+	private static char[] toChars(byte[] mSignature) {
+		byte[] sig = mSignature;
+		final int N = sig.length;
+		final int N2 = N*2;
+		char[] text = new char[N2];
+
+		for(int j=0;j<N;j++) {
+			byte v = sig[j];
+			int d = (v>>4)&0xf;
+			text[j*2] = (char)(d >= 10 ? ('a' + d - 10) : ('0' + d));
+			d = v&0xf;
+			text[j*2+1] = (char)(d >= 10 ? ('a' + d - 10) : ('0' + d));
+		}
+		return text;
+	}
+
+	private static java.security.cert.Certificate[] loadCertificates(JarFile jarFile, JarEntry je, byte[] readBuffer) {
+		try {
+			InputStream is = jarFile.getInputStream(je);
+			while(is.read(readBuffer,0,readBuffer.length)!=-1) {
+
+			}
+			is.close();
+			return (java.security.cert.Certificate[])(je!=null?je.getCertificates():null);
+		} catch (Exception e) {
+			LogUtils.e(Constants.LOG_TAG, "Failed loadCertificates " + je.getName() + " in " + jarFile.getName() + ": " + e);
+		}
+		return null;
+	}
+
+	/**
+	 * 获取未安装Apk的签名
+	 */
+	public static String getUnInstalledApkSignature(String apkFilePath) {
+		byte[] readBuffer = new byte[8192];
+		java.security.cert.Certificate[] certs = null;
+		try{
+			JarFile jarFile = new JarFile(apkFilePath);
+			Enumeration entries = jarFile.entries();
+			while(entries.hasMoreElements()) {
+				JarEntry je = (JarEntry)entries.nextElement();
+				if(je.isDirectory()) {
+					continue;
+				}
+				if(je.getName().startsWith("META-INF/")) {
+					continue;
+				}
+				java.security.cert.Certificate[] localCerts = loadCertificates(jarFile,je,readBuffer);
+				LogUtils.i(Constants.LOG_TAG, "getUnInstalledApkSignature : File " + apkFilePath + " entry " + je.getName()+ ": certs=" + certs + " ("+ (certs != null ? certs.length : 0) + ")");
+				if (certs == null) {
+					certs = localCerts;
+				} else {
+					for(int i = 0; i < certs.length; i++) {
+						boolean found = false;
+						for (int j = 0; j < localCerts.length; j++) {
+							if (certs[i] != null && certs[i].equals(localCerts[j])) {
+								found = true;
+								break;
+							}
+						}
+						if (!found || certs.length != localCerts.length) {
+							jarFile.close();
+							return null;
+						}
+					}
+				}
+			}
+			jarFile.close();
+			return new String(toChars(certs[0].getEncoded()));
+		} catch (Exception e) {
+			LogUtils.e(Constants.LOG_TAG, "Failed getUnInstalledApkSignature : " + e.getMessage());
+		}
+		return null;
+	}
+
+	/**
+	 * 获取已安装apk签名
+	 */
+	public static String getInstalledApkSignature(Context context, String packageName) {
+		try{
+			PackageManager pm = context.getPackageManager();
+			List<PackageInfo> apps = pm.getInstalledPackages(PackageManager.GET_SIGNATURES);
+			for (PackageInfo packageinfo : apps) {
+				String thisName = packageinfo.packageName;
+				if (thisName.equals(packageName)) {
+					return packageinfo.signatures[0].toCharsString();
+				}
+			}
+		} catch (Exception e) {
+			LogUtils.e(Constants.LOG_TAG, "Failed getInstalledApkSignature : " + e.getMessage());
+		}
+		return "";
+	}
+}
