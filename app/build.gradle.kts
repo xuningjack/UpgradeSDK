@@ -38,7 +38,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":UpgradeLibrary"))
+    implementation(project(":upgradelib"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.ktx)

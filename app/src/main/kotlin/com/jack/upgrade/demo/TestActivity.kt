@@ -18,9 +18,9 @@ import com.jack.upgrade.net.UpgradeTransport
 import com.jack.upgrade.utils.ApkUtils
 import com.jack.upgrade.utils.PatchUtils
 import com.jack.upgrade.utils.SignUtils
-import com.jack.utils.DeviceUtil
-import com.jack.utils.FileUtil
-import com.jack.utils.PackageUtils
+import com.jack.upgrade.utils.DeviceUtil
+import com.jack.upgrade.utils.FileUtil
+import com.jack.upgrade.utils.PackageUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
