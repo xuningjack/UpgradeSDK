@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path
+        name="jack_upgrade_external"
+        path="upgrade/" />
+    <files-path
+        name="jack_upgrade_internal"
+        path="upgrade/" />
+    <cache-path
+        name="jack_upgrade_cache"
+        path="upgrade/" />
+</paths>

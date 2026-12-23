@@ -1,4 +1,7 @@
 <resources>
-    <string name="app_name">UpgradeHelperLib</string>
-    <string name="title_activity_test">TestActivity</string>
+    <string name="app_name">JackUpgradeDemo</string>
+    <string name="title_activity_test">Jack UpgradeSDK Demo</string>
+    <string name="demo_header">Jack UpgradeSDK 2.0 现代架构演示台</string>
+    <string name="btn_check_online">检测线上版本更新</string>
+    <string name="btn_sandbox_full_flow">本地沙箱演练（模拟下载 + 签名校验 + 安装器）</string>
 </resources>

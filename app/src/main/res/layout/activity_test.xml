@@ -1,15 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context="upgrade.pwrd.com.upgradehelperlib.TestActivity">
+    android:fillViewport="true"
+    tools:context="com.jack.upgrade.demo.TestActivity">
 
-    <Button
-        android:id="@+id/testBtn"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:text="test" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/demo_header"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/envInfoTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#F3F5F8"
+            android:fontFamily="monospace"
+            android:padding="12dp"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/testBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_check_online" />
+
+        <Button
+            android:id="@+id/sandboxBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/btn_sandbox_full_flow" />
+
+        <TextView
+            android:id="@+id/stateLogTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#1E222A"
+            android:fontFamily="monospace"
+            android:minHeight="140dp"
+            android:padding="12dp"
+            android:textColor="#E6EDF3"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
